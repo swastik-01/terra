@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --glacial: #f7f9f8;
+  --cloud: #ebf1ef;
+  --contour: #dae3e0;
+  --abyss: #0d242c;
+  --slate-muted: #4b656e;
+  --ocean: #0f5e9c;
+  --biosphere: #158058;
+  --amber-alert: #c26a1b;
+}
+
+@theme inline {
+  --color-glacial: var(--glacial);
+  --color-cloud: var(--cloud);
+  --color-contour: var(--contour);
+  --color-abyss: var(--abyss);
+  --color-slate-muted: var(--slate-muted);
+  --color-ocean: var(--ocean);
+  --color-biosphere: var(--biosphere);
+  --color-amber-alert: var(--amber-alert);
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--glacial);
+  color: var(--abyss);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--glacial);
+  color: var(--abyss);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--ocean);
+  color: var(--glacial);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ocean);
+  outline-offset: 2px;
+}
+
+.contour-grid {
+  background-image:
+    linear-gradient(to right, rgba(13, 36, 44, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 36, 44, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
